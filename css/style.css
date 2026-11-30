@@ -610,3 +610,33 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .ic-nav a{font-size:15px}
   .ic-header .ic-btn{min-width:0;font-size:17px;padding:10px 16px}
 }
+
+/* ===== RIFINITURA v3 ===== */
+/* metodo: stufa più grande, legna più piccola */
+.ic-proc__media .stove{width:380px}
+.ic-proc__media .logs{width:220px;top:320px}
+@media (max-width:1024px){ .ic-proc__media .stove{width:330px} .ic-proc__media .logs{width:190px;top:300px} }
+@media (max-width:860px){ .ic-proc__media .stove{width:270px} .ic-proc__media .logs{width:150px;top:215px} }
+@media (min-width:1025px){
+  .ic-proc__media .stove{margin-left:-230px;width:460px;top:10px}
+  .ic-proc__media .logs{margin-left:-230px;top:390px;width:240px}
+  .ic-glow{margin-left:-190px;top:140px;width:380px;height:380px}
+}
+/* CTA: la foto sfuma nel rosso, niente taglio netto */
+.ic-cta{overflow:clip}
+.ic-cta__img{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 98%);mask-image:linear-gradient(90deg,#000 40%,transparent 98%)}
+.ic-cta__img::after{background:linear-gradient(90deg,rgba(179,21,21,0) 30%,rgba(196,26,26,.55) 100%)}
+.ic-cta__img[data-parallax]{inset:-12% auto -12% 0}
+@media (max-width:860px){
+  .ic-cta__img{-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 98%);mask-image:linear-gradient(180deg,#000 45%,transparent 98%)}
+  .ic-cta__img::after{background:linear-gradient(180deg,rgba(179,21,21,0) 40%,rgba(196,26,26,.55) 100%)}
+  .ic-cta__img[data-parallax]{inset:auto}
+}
+/* carosello infinito */
+.ic-car__track{overflow:hidden;scroll-snap-type:none;touch-action:pan-y}
+.ic-car__rail{display:flex;gap:inherit;width:100%;will-change:transform;cursor:grab;user-select:none}
+.ic-car__rail.is-anim{transition:transform .7s var(--ic-ease)}
+.ic-car__rail.is-drag{cursor:grabbing}
+.ic-car__slide{flex-shrink:0}
+.ic-car__slide img{-webkit-user-drag:none;pointer-events:none}
+@media (max-width:860px){ .ic-car__track{padding:0} }

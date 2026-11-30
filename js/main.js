@@ -99,59 +99,88 @@
     targets.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- carosello gallery ---------- */
+  /* ---------- carosello gallery: infinito, un puntino per foto ---------- */
   $$('[data-ic-carousel]').forEach(function (c) {
-    var t = $('.ic-car__track', c), s = [].slice.call(t.children), d = $('.ic-car__dots', c);
-    var timer = null;
-    function pause() { clearInterval(timer); timer = null; }
-    function cur() {
-      var m = t.scrollLeft + t.clientWidth / 2, best = 0, bd = 1e9;
-      s.forEach(function (el, i) {
-        var dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - m);
-        if (dd < bd) { bd = dd; best = i; }
-      });
-      return best;
-    }
-    function go(i, instant) {
-      i = (i + s.length) % s.length;
-      var el = s[i];
-      t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: instant || reduce ? 'auto' : 'smooth' });
+    var t = $('.ic-car__track', c), d = $('.ic-car__dots', c);
+    var orig = [].slice.call(t.children), n = orig.length;
+    var rail = document.createElement('div');
+    rail.className = 'ic-car__rail';
+    function clone(el) { var k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); return k; }
+    // tre copie: [cloni][originali][cloni] per il giro continuo
+    orig.forEach(function (el) { rail.appendChild(clone(el)); });
+    orig.forEach(function (el) { rail.appendChild(el); });
+    orig.forEach(function (el) { rail.appendChild(clone(el)); });
+    t.appendChild(rail);
+    var s = [].slice.call(rail.children);
+    var idx = n, x = 0, timer = null;
+
+    function pos(i) { var el = s[i]; return t.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2); }
+    function setX(v, anim) {
+      x = v;
+      rail.classList.toggle('is-anim', !!anim && !reduce);
+      rail.style.transform = 'translate3d(' + v.toFixed(1) + 'px,0,0)';
     }
     function paint() {
-      var i = cur();
-      [].forEach.call(d.children, function (b, j) { b.classList.toggle('is-active', j === i); b.setAttribute('aria-current', j === i); });
+      var r = ((idx % n) + n) % n;
+      [].forEach.call(d.children, function (b, j) { b.classList.toggle('is-active', j === r); b.setAttribute('aria-current', j === r); });
     }
-    s.forEach(function (_, i) {
+    // rientra nel blocco centrale senza che si veda
+    function normalize() {
+      if (idx < n || idx >= 2 * n) { idx = ((idx % n) + n) % n + n; setX(pos(idx), false); }
+    }
+    function go(i, anim) {
+      idx = i; setX(pos(idx), anim !== false); paint();
+      if (anim === false || reduce) normalize();
+    }
+    rail.addEventListener('transitionend', function (e) { if (e.target === rail) normalize(); });
+
+    function pause() { clearInterval(timer); timer = null; }
+    orig.forEach(function (_, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', 'Immagine ' + (i + 1));
-      b.onclick = function () { go(i); pause(); };
+      b.onclick = function () { go(n + i); pause(); };
       d.appendChild(b);
     });
-    $('.ic-car__btn--prev', c).onclick = function () { go(cur() - 1); pause(); };
-    $('.ic-car__btn--next', c).onclick = function () { go(cur() + 1); pause(); };
-    t.addEventListener('scroll', function () { clearTimeout(t._p); t._p = setTimeout(paint, 60); }, { passive: true });
+    $('.ic-car__btn--prev', c).onclick = function () { go(idx - 1); pause(); };
+    $('.ic-car__btn--next', c).onclick = function () { go(idx + 1); pause(); };
 
-    // trascinamento col mouse su desktop
-    var down = false, sx = 0, sl = 0;
-    t.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      down = true; sx = e.clientX; sl = t.scrollLeft;
-      t.style.scrollSnapType = 'none'; t.style.cursor = 'grabbing'; pause();
-      e.preventDefault();
+    // trascinamento con mouse e dito
+    var down = false, sx = 0, sy = 0, x0 = 0, moved = false, horiz = null;
+    rail.addEventListener('pointerdown', function (e) {
+      normalize();
+      down = true; moved = false; horiz = null; sx = e.clientX; sy = e.clientY; x0 = pos(idx); pause();
+      rail.classList.add('is-drag'); rail.classList.remove('is-anim');
     });
-    window.addEventListener('pointermove', function (e) { if (down) t.scrollLeft = sl - (e.clientX - sx); });
-    window.addEventListener('pointerup', function () {
+    window.addEventListener('pointermove', function (e) {
       if (!down) return;
-      down = false; t.style.scrollSnapType = ''; t.style.cursor = ''; go(cur());
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (horiz === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) horiz = Math.abs(dx) > Math.abs(dy);
+      if (!horiz) return;
+      moved = true; setX(x0 + dx, false);
+    });
+    function up() {
+      if (!down) return;
+      down = false; rail.classList.remove('is-drag');
+      if (!moved) return;
+      var dx = x - x0, w = s[idx].offsetWidth + 20, step = Math.round(-dx / w);
+      if (step === 0 && Math.abs(dx) > 40) step = dx < 0 ? 1 : -1;
+      go(idx + step);
+    }
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(idx - 1); pause(); }
+      if (e.key === 'ArrowRight') { go(idx + 1); pause(); }
     });
 
     // autoplay lento, si ferma quando l'utente interagisce
-    if (!reduce) timer = setInterval(function () { if (document.visibilityState === 'visible') go(cur() + 1); }, 5000);
+    if (!reduce) timer = setInterval(function () { if (document.visibilityState === 'visible' && !down) go(idx + 1); }, 5000);
     c.addEventListener('mouseenter', pause);
-    t.addEventListener('touchstart', pause, { passive: true });
-    window.addEventListener('load', function () { go(2, true); paint(); });
-    go(2, true); paint();
+    window.addEventListener('resize', function () { go(idx, false); });
+    window.addEventListener('load', function () { go(idx, false); });
+    go(n + 1, false);
   });
 
   /* ---------- FAQ: una sola risposta aperta ---------- */
