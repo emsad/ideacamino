@@ -570,3 +570,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .ic-stat + .ic-stat::before{display:none}
   .ic-faq details p{padding-left:0}
 }
+
+/* recensioni: niente animazioni allo scroll e sezione più alta (+20% su desktop) */
+@media (min-width:861px){
+  .ic-rev{padding:200px 0 240px}
+}
