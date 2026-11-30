@@ -20,16 +20,18 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
 
-  /* ---------- header: si compatta e si nasconde scendendo ---------- */
-  var lastY = 0;
+  /* ---------- header: sticky, si compatta scendendo (resta sempre visibile) ---------- */
   function onScrollHeader() {
-    var y = window.scrollY;
     if (!header || header.classList.contains('is-open')) return;
-    header.classList.toggle('is-scrolled', y > 80);
-    if (y > 400 && y > lastY + 4) header.classList.add('is-hidden');
-    if (y < lastY - 4 || y <= 400) header.classList.remove('is-hidden');
-    lastY = y;
+    header.classList.toggle('is-scrolled', window.scrollY > 80);
   }
+
+  /* ---------- recensioni: colonne in loop (contenuto duplicato) ---------- */
+  $$('.ic-rev__track').forEach(function (t) {
+    [].slice.call(t.children).forEach(function (el) {
+      var k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.appendChild(k);
+    });
+  });
 
   /* ---------- voce di menu attiva in base alla sezione ---------- */
   var navLinks = $$('.ic-nav li a[href^="#"]');

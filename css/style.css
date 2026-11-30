@@ -640,3 +640,41 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .ic-car__slide{flex-shrink:0}
 .ic-car__slide img{-webkit-user-drag:none;pointer-events:none}
 @media (max-width:860px){ .ic-car__track{padding:0} }
+
+/* ===== RIFINITURA v4 ===== */
+/* footer: icone social più piccole */
+.ic-social{gap:16px}
+.ic-social a{width:40px;height:40px}
+.ic-social svg{width:19px;height:19px}
+@media (max-width:860px){ .ic-social a{width:40px;height:40px} .ic-social svg{width:19px;height:19px} }
+
+/* recensioni: due colonne inclinate in blocco che scorrono in loop e sfumano nello sfondo */
+.ic-rev__cols{display:block;position:relative;height:680px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.ic-rev__tilt{position:absolute;left:50%;top:50%;width:112%;height:150%;translate:-50% -50%;rotate:-8deg;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ic-rev__col,.ic-rev__col--r{margin:0;display:block;overflow:visible}
+.ic-rev__track{display:flex;flex-direction:column;gap:18px;padding-bottom:18px;will-change:transform}
+.ic-rev__track .ic-review,.ic-rev__col .ic-review,.ic-rev__col--r .ic-review{rotate:0deg}
+.ic-rev__track .ic-review:hover{rotate:0deg;scale:1.03}
+@media (prefers-reduced-motion:no-preference){
+  .ic-rev__col--up .ic-rev__track{animation:ic-rev-up 70s linear infinite}
+  .ic-rev__col--down .ic-rev__track{animation:ic-rev-down 70s linear infinite}
+  .ic-rev__cols:hover .ic-rev__track{animation-play-state:paused}
+}
+@keyframes ic-rev-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes ic-rev-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (max-width:860px){
+  .ic-rev__cols{height:560px;max-width:none;margin-inline:-8px}
+  .ic-rev__tilt{gap:12px;width:118%}
+  .ic-rev__track{gap:12px;padding-bottom:12px}
+  .ic-rev__track .ic-review{font-size:12.5px;padding:18px 14px 14px}
+  .ic-rev__col .ic-review{rotate:0deg}
+}
+.ic-rev__cols{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-composite:intersect}
+.ic-rev__tilt{width:90%}
+@media (max-width:860px){ .ic-rev__tilt{width:96%} }
