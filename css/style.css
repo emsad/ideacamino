@@ -575,3 +575,19 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media (min-width:861px){
   .ic-rev{padding:200px 0 240px}
 }
+
+/* CTA "Prenota un appuntamento": statica e più alta (+20% su desktop) */
+@media (min-width:861px){
+  .ic-cta--showroom{min-height:468px}
+  .ic-cta--showroom .ic-cta__box{padding:84px 0}
+}
+
+/* servizio: la stufa sta DIETRO la foto della ragazza, intera (non tagliata);
+   la ragazza ha un bordo del colore dello sfondo che crea lo stacco */
+.ic-service__imgs{height:auto!important;aspect-ratio:10/11;transform:none!important}
+.ic-service__imgs img{position:absolute}
+.ic-service__imgs .a{left:0;top:26%;width:46%;height:auto;aspect-ratio:363/611;object-fit:cover;object-position:center;z-index:1}
+.ic-service__imgs .b{left:36%;top:0;width:62%;height:auto;aspect-ratio:281/473;object-fit:cover;z-index:2;border:10px solid var(--ic-bg);box-sizing:content-box;margin:-10px}
+@media (max-width:860px){
+  .ic-service__imgs{max-width:420px}
+}
