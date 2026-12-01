@@ -678,3 +678,11 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   mask-composite:intersect}
 .ic-rev__tilt{width:90%}
 @media (max-width:860px){ .ic-rev__tilt{width:96%} }
+/* recensioni: sfumatura solo sopra e sotto, inclinazione +7° */
+.ic-rev__cols{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);
+  -webkit-mask-composite:source-over;
+  mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);
+  mask-composite:add;overflow:hidden}
+.ic-rev__tilt{rotate:7deg;width:84%}
+@media (max-width:860px){ .ic-rev__tilt{width:86%} }
