@@ -686,3 +686,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   mask-composite:add;overflow:hidden}
 .ic-rev__tilt{rotate:7deg;width:84%}
 @media (max-width:860px){ .ic-rev__tilt{width:86%} }
+/* recensioni: niente hover, girano sempre */
+.ic-rev__cols:hover .ic-rev__track{animation-play-state:running}
+.ic-rev__track .ic-review:hover{rotate:0deg;scale:1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
