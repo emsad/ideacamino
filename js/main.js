@@ -247,6 +247,48 @@
     });
   }
 
+  /* ---------- barra di avanzamento lettura ---------- */
+  var prog = document.createElement('div');
+  prog.className = 'ic-progress';
+  prog.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(prog);
+  function onProgress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0).toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(onProgress); }, { passive: true });
+  onProgress();
+
+  /* ---------- transizione tra pagine ---------- */
+  if (!reduce) {
+    var curtain = document.createElement('div');
+    curtain.className = 'ic-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(curtain);
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname) return; // stessa pagina: ancore
+      e.preventDefault();
+      curtain.classList.add('is-on');
+      try { sessionStorage.setItem('ic-t', '1'); } catch (err) {}
+      setTimeout(function () { location.href = a.href; }, 520);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) curtain.classList.remove('is-on'); });
+  }
+
+  /* ---------- card: luce che segue il mouse ---------- */
+  $$('.ic-fcard, .ic-ccard').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   /* ---------- anno nel footer ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
