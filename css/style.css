@@ -689,3 +689,66 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 /* recensioni: niente hover, girano sempre */
 .ic-rev__cols:hover .ic-rev__track{animation-play-state:running}
 .ic-rev__track .ic-review:hover{rotate:0deg;scale:1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* ===== MOBILE v5: tutto allineato a sinistra + più respiro tra le sezioni ===== */
+@media (max-width:860px){
+  .ic-center,.ic-sol .ic-center,.ic-gal .ic-center,.ic-exp,.ic-faq__head,
+  #soluzioni .ic-eyebrow,#soluzioni .ic-h2,#realizzazioni .ic-eyebrow,#realizzazioni .ic-h2,.ic-gal__lead,
+  .ic-exp .ic-h2,.ic-exp__lead,.ic-stat,.ic-stat p,.ic-stat__n,#faq .ic-eyebrow,#faq .ic-h2,.ic-card,.ic-card h3,.ic-card p{text-align:left}
+  .ic-gal__lead,.ic-exp__lead{margin-left:0;margin-right:0}
+  .ic-card__img{margin-left:0;margin-right:auto}
+  .ic-stat__n{justify-content:flex-start}
+  .ic-eyebrow{justify-content:flex-start}
+
+  #main-start{padding-top:90px;padding-bottom:110px}
+  #soluzioni{padding-top:70px;padding-bottom:160px}
+  #realizzazioni{padding-top:130px!important;padding-bottom:110px}
+  .ic-exp{padding-top:110px;padding-bottom:150px}
+  #metodo{padding-top:80px;padding-bottom:120px}
+  #recensioni{padding-top:110px;padding-bottom:130px}
+  #faq{padding-top:110px;padding-bottom:110px}
+  #contatti{padding-top:60px;padding-bottom:110px}
+}
+
+/* ===== MENU MOBILE v2: overlay a tutto schermo, voci centrate ===== */
+.ic-nav__cta,.ic-nav__foot{display:none}
+@media (max-width:860px){
+  .ic-header.is-open,.ic-header.is-open.is-scrolled{will-change:auto;transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important}
+  .ic-nav,.ic-header.is-scrolled .ic-nav{position:fixed;inset:0 auto auto 0;width:100%;height:100vh;height:100dvh;padding:90px 28px 40px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+    background:radial-gradient(120% 70% at 50% 110%,rgba(212,28,28,.28),transparent 60%),rgba(14,14,14,.98);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    opacity:0;visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 44px);
+    transition:clip-path .7s var(--ic-ease),opacity .3s,visibility 0s .7s;z-index:-1}
+  .ic-header.is-open .ic-nav{opacity:1;visibility:visible;clip-path:circle(150% at calc(100% - 44px) 44px);transition:clip-path .7s var(--ic-ease),opacity .2s,visibility 0s}
+  .ic-nav ul{flex-direction:column;align-items:center;gap:6px;counter-reset:icn}
+  .ic-nav li{overflow:hidden;text-align:center}
+  .ic-nav li a{display:inline-block;font-size:34px;font-weight:700;letter-spacing:-.01em;color:#fff;padding:6px 0;
+    transform:translateY(110%);transition:transform .6s var(--ic-ease),color .25s}
+  .ic-nav li a::before{counter-increment:icn;content:"0" counter(icn);position:absolute;left:-30px;top:14px;font-size:12px;font-weight:600;color:var(--ic-red);letter-spacing:.05em}
+  .ic-nav li a::after{bottom:4px}
+  .ic-nav li a.is-active{color:var(--ic-red)}
+  .ic-header.is-open .ic-nav li a{transform:none}
+  .ic-header.is-open .ic-nav li:nth-child(1) a{transition-delay:.18s}
+  .ic-header.is-open .ic-nav li:nth-child(2) a{transition-delay:.23s}
+  .ic-header.is-open .ic-nav li:nth-child(3) a{transition-delay:.28s}
+  .ic-header.is-open .ic-nav li:nth-child(4) a{transition-delay:.33s}
+  .ic-header.is-open .ic-nav li:nth-child(5) a{transition-delay:.38s}
+  .ic-header.is-open .ic-nav li:nth-child(6) a{transition-delay:.43s}
+  .ic-nav__cta{display:inline-flex!important;margin-top:40px;min-width:240px;opacity:0;transform:translateY(16px);transition:opacity .5s .45s,transform .6s .45s var(--ic-ease)}
+  .ic-nav__foot{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));font-size:14px;color:#9a9a9a;text-align:center;opacity:0;transition:opacity .5s .55s}
+  .ic-nav__foot a{color:#fff;font-weight:700;font-size:16px}
+  .ic-header.is-open .ic-nav__cta{opacity:1;transform:none}
+  .ic-header.is-open .ic-nav__foot{opacity:1}
+}
+@media (max-width:860px) and (max-height:640px){
+  .ic-nav li a{font-size:26px;padding:3px 0}
+  .ic-nav__cta{margin-top:20px}
+  .ic-nav__foot{display:none}
+}
+@media (max-width:860px){
+  .ic-nav li a::before{content:none}
+  .ic-nav li a.is-active,.ic-nav li a:hover{font-weight:700}
+  .ic-nav__cta{background:var(--ic-red);border-color:var(--ic-red);color:#fff}
+}
+@media (max-width:860px){ .ic-center .ic-eyebrow::before{display:inline-block} }
