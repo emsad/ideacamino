@@ -26,3 +26,18 @@ Apri `index.html` nel browser, oppure da questa cartella: `python3 -m http.serve
 - Link social nel footer (ora `#`)
 - Partita IVA nel footer
 - Testo della privacy policy (e banner cookie solo se si aggiungono strumenti di tracciamento)
+
+## Pagine e build
+
+Pagine: `index.html` (home), `soluzioni.html`, `stufe-a-pellet.html`, `stufe-a-legna.html`, `inserti-camini.html`, `servizi.html`, `realizzazioni.html`, `chi-siamo.html`, `contatti.html`, più `privacy.html`, `grazie.html` e `404.html`.
+
+Header, footer e `<head>` sono condivisi e si generano con:
+
+```
+python3 tools/build.py
+```
+
+- Il contenuto delle pagine interne sta in `tools/pages/*.html` (non modificare a mano i file generati nella cartella principale).
+- Menu, telefono, indirizzo e icone si cambiano in `tools/build.py`.
+- Lo script aggiorna anche `sitemap.xml` e `robots.txt`.
+- Form: la home usa il form Netlify `contatti`, la pagina Contatti usa `richiesta` (con il campo "Mi interessa").
