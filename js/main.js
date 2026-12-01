@@ -28,9 +28,12 @@
 
   /* ---------- recensioni: colonne in loop (contenuto duplicato) ---------- */
   $$('.ic-rev__track').forEach(function (t) {
-    [].slice.call(t.children).forEach(function (el) {
-      var k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.appendChild(k);
-    });
+    var orig = [].slice.call(t.children), tilt = t.closest('.ic-rev__tilt');
+    function add(list) { list.forEach(function (el) { var k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.appendChild(k); }); }
+    // ripete le recensioni finché metà colonna copre tutta l'altezza visibile, poi raddoppia per il loop
+    var guard = 0;
+    while (tilt && t.scrollHeight < tilt.offsetHeight + 40 && guard++ < 6) add(orig);
+    add([].slice.call(t.children));
   });
 
   /* ---------- voce di menu attiva in base alla sezione ---------- */
