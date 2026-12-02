@@ -1098,3 +1098,9 @@ html.is-entering::before{content:"";position:fixed;inset:0;z-index:300;backgroun
 .ic-inner>.ic-band#metodo{padding-top:calc(var(--sp) + var(--sl));padding-bottom:calc(var(--sp) + var(--sl))}
 .ic-inner>.ic-sec>.ic-wrap>:last-child{margin-bottom:0}
 @media (max-width:860px){ .ic-compare tbody tr:last-child{margin-bottom:0} }
+/* recensioni: sfumatura sopra/sotto molto più morbida (curva graduale) e sezione un po' più compatta */
+.ic-rev__cols{
+  --rf:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.000) 6.0%,rgba(0,0,0,0.003) 9.8%,rgba(0,0,0,0.027) 13.6%,rgba(0,0,0,0.086) 17.4%,rgba(0,0,0,0.188) 21.2%,rgba(0,0,0,0.330) 25.0%,rgba(0,0,0,0.499) 28.8%,rgba(0,0,0,0.677) 32.6%,rgba(0,0,0,0.839) 36.4%,rgba(0,0,0,0.956) 40.2%,rgba(0,0,0,1.000) 44.0%,rgba(0,0,0,1.000) 56.0%,rgba(0,0,0,0.956) 59.8%,rgba(0,0,0,0.839) 63.6%,rgba(0,0,0,0.677) 67.4%,rgba(0,0,0,0.499) 71.2%,rgba(0,0,0,0.330) 75.0%,rgba(0,0,0,0.188) 78.8%,rgba(0,0,0,0.086) 82.6%,rgba(0,0,0,0.027) 86.4%,rgba(0,0,0,0.003) 90.2%,rgba(0,0,0,0.000) 94.0%,transparent 100%);
+  -webkit-mask-image:var(--rf);mask-image:var(--rf);height:760px}
+@media (min-width:861px){ .ic-rev{padding:160px 0 190px} }
+@media (max-width:860px){ #recensioni{padding-top:90px;padding-bottom:105px} .ic-rev__cols{height:620px} }
