@@ -1134,3 +1134,8 @@ html.is-entering::before{content:"";position:fixed;inset:0;z-index:300;backgroun
   .ic-row__media,.ic-row--rev .ic-row__media{margin:22px 22px 0 0}
   .ic-row--rev .ic-row__media::before,.js .ic-row--rev .ic-row__media.is-in::before{transform:translate(22px,-22px)}
 }
+/* mappa: filetto sempre sotto l'immagine, rosso pieno; immagine opaca scurita con filtro */
+.ic-mapcard{overflow:visible;background:transparent}
+.ic-mapcard img{z-index:1;opacity:1;filter:brightness(.6);transition:filter .5s}
+.ic-mapcard:hover img{transform:none;opacity:1;filter:brightness(.75)}
+.ic-mapcard__pin{z-index:2}
