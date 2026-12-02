@@ -1110,3 +1110,27 @@ html.is-entering::before{content:"";position:fixed;inset:0;z-index:300;backgroun
 /* la parte sfumata delle recensioni si sovrappone al respiro della sezione, così il blocco non sembra staccato */
 @media (min-width:861px){ .ic-rev__cols{margin:-90px 0} .ic-rev__grid{align-items:center} .ic-rev__intro{padding-top:0} }
 @media (max-width:860px){ .ic-rev__cols{margin-top:-40px;margin-bottom:-90px} }
+
+/* ================= PAGINE INTERNE v8 ================= */
+/* titoli di sezione con lo stesso peso dell'hero */
+.ic-inner .ic-sec:not(.ic-cta):not(.ic-phero) .ic-h2{font-weight:600;letter-spacing:-.015em}
+/* tutte le foto in formato quadrato */
+.ic-row__media img{aspect-ratio:1/1}
+.ic-mapcard{min-height:0;aspect-ratio:1/1}
+.ic-type{min-height:0;aspect-ratio:1/1}
+.ic-masonry{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ic-shot{margin:0}
+.ic-shot img{aspect-ratio:1/1;object-fit:cover;height:auto}
+@media (max-width:860px){ .ic-masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .ic-type{min-height:0} }
+@media (max-width:480px){ .ic-masonry{grid-template-columns:1fr} }
+/* filetto rosso sul lato interno (verso il testo), mai su quello esterno */
+.ic-row__media::before{transform:translate(22px,-22px)}
+.ic-row--rev .ic-row__media::before{transform:translate(-22px,-22px)}
+@media (prefers-reduced-motion:no-preference){
+  .js .ic-row__media.is-in::before{transform:translate(22px,-22px)}
+  .js .ic-row--rev .ic-row__media.is-in::before{transform:translate(-22px,-22px)}
+}
+@media (max-width:860px){
+  .ic-row__media,.ic-row--rev .ic-row__media{margin:22px 22px 0 0}
+  .ic-row--rev .ic-row__media::before,.js .ic-row--rev .ic-row__media.is-in::before{transform:translate(22px,-22px)}
+}
