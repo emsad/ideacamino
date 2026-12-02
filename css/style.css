@@ -1104,3 +1104,9 @@ html.is-entering::before{content:"";position:fixed;inset:0;z-index:300;backgroun
   -webkit-mask-image:var(--rf);mask-image:var(--rf);height:760px}
 @media (min-width:861px){ .ic-rev{padding:160px 0 190px} }
 @media (max-width:860px){ #recensioni{padding-top:90px;padding-bottom:105px} .ic-rev__cols{height:620px} }
+/* recensioni: meno stacco ottico dalle sezioni vicine (la sfumatura aggiunge già aria) */
+@media (min-width:861px){ .ic-rev{padding:70px 0 110px} }
+@media (max-width:860px){ #recensioni{padding-top:60px;padding-bottom:70px} }
+/* la parte sfumata delle recensioni si sovrappone al respiro della sezione, così il blocco non sembra staccato */
+@media (min-width:861px){ .ic-rev__cols{margin:-90px 0} .ic-rev__grid{align-items:center} .ic-rev__intro{padding-top:0} }
+@media (max-width:860px){ .ic-rev__cols{margin-top:-40px;margin-bottom:-90px} }
