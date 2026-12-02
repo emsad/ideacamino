@@ -1139,3 +1139,24 @@ html.is-entering::before{content:"";position:fixed;inset:0;z-index:300;backgroun
 .ic-mapcard img{z-index:1;opacity:1;filter:brightness(.6);transition:filter .5s}
 .ic-mapcard:hover img{transform:none;opacity:1;filter:brightness(.75)}
 .ic-mapcard__pin{z-index:2}
+
+/* ================= PAGINA RECENSIONI ================= */
+.ic-revsum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:end}
+.ic-revsum__score{border-left:2px solid var(--ic-red);padding-left:clamp(28px,4vw,56px)}
+.ic-revsum__score .ic-stat__n{font-size:clamp(80px,9vw,132px)}
+.ic-revsum__score p{margin:14px 0 30px;font-size:18px}
+.ic-revgrid{columns:3;column-gap:24px}
+.ic-revgrid .ic-review{break-inside:avoid;margin:0 0 24px;text-align:left;font-size:16px;line-height:1.55;padding:34px 30px 28px;position:relative}
+.ic-revgrid .ic-review::before{content:"\201C";position:absolute;right:22px;top:6px;font-size:96px;line-height:1;font-weight:800;color:var(--ic-red);opacity:.9}
+.ic-revgrid .ic-review p{margin:0 0 22px;padding-right:28px}
+.ic-revgrid .ic-stars{justify-content:flex-start}
+.ic-revgrid .ic-review cite{font-size:16px}
+@media (max-width:1024px){ .ic-revgrid{columns:2} }
+@media (max-width:860px){
+  .ic-revsum{grid-template-columns:1fr;align-items:start}
+  .ic-revsum__score{padding-left:24px}
+  .ic-revsum__score .ic-btn{width:100%}
+}
+@media (max-width:600px){ .ic-revgrid{columns:1} .ic-revgrid .ic-review{font-size:15px;padding:28px 22px 22px} }
+.ic-revgrid .ic-review,.ic-revgrid .ic-review:hover{rotate:0deg!important;scale:1}
+.ic-revgrid .ic-review p{padding-right:52px}@media (max-width:600px){.ic-revgrid .ic-review p{padding-right:40px}}
