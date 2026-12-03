@@ -1249,3 +1249,56 @@ html.is-entering::before{content:"";position:fixed;inset:0;z-index:300;backgroun
 @media (max-width:860px){ .ic-sol__grid{max-width:none;margin-inline:0} }
 @media (min-width:600px) and (max-width:860px){ .ic-sol__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px} .ic-card h3{font-size:20px} .ic-card p{font-size:15px} }
 @media (max-width:860px){ .ic-card--tl .ic-card__img::before{left:-12px;top:-12px} .ic-card--br .ic-card__img::before{right:-12px;bottom:-12px} }
+
+/* ================= PREMIUM v10 ================= */
+/* icone delle card: niente riquadro rosso, cerchio di vetro e tratto che si disegna */
+.ic-fcard__ic{position:relative;width:64px;height:64px;border:0;border-radius:50%;margin-bottom:28px;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.13),rgba(255,255,255,.03) 62%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.1),0 14px 30px -12px rgba(0,0,0,.6);
+  transition:transform .7s var(--ic-ease),box-shadow .6s}
+.ic-fcard__ic::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1px;
+  background:conic-gradient(from var(--ic-a,0deg),transparent 0 62%,rgba(255,236,214,.9) 78%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s}
+.ic-fcard__ic svg{width:28px;height:28px;stroke:#f3ede6;stroke-width:1.5;position:relative;transition:transform .6s var(--ic-ease)}
+.ic-fcard:hover .ic-fcard__ic{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.18),rgba(255,255,255,.04) 62%);transform:translateY(-4px) rotate(0deg) scale(1);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 18px 40px -14px rgba(0,0,0,.7),0 0 40px -10px rgba(255,214,170,.25)}
+.ic-fcard:hover .ic-fcard__ic::before{opacity:1;animation:ic-spin 2.6s linear infinite}
+.ic-fcard:hover .ic-fcard__ic svg{transform:scale(1.06)}
+@property --ic-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ic-spin{to{--ic-a:360deg}}
+.ic-draw path,.ic-draw circle,.ic-draw rect,.ic-draw line,.ic-draw polyline{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .ic-fcard .ic-draw *{stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) calc(var(--d,0s) + .35s)}
+  .js .ic-fcard.is-in .ic-draw *{stroke-dashoffset:0}
+  .js .ic-fcard.is-in .ic-draw *:nth-child(2){transition-delay:calc(var(--d,0s) + .75s)}
+  .ic-fcard:hover .ic-draw *{animation:ic-redraw 1.3s cubic-bezier(.65,0,.35,1)}
+}
+@keyframes ic-redraw{0%{stroke-dashoffset:0}45%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.ic-fcard{transition:transform .7s var(--ic-ease),border-color .5s,background .5s}
+.ic-fcard:hover{transform:translateY(-6px)}
+
+/* hero: sfumatura lunga e morbida verso lo sfondo */
+.ic-phero::after{background:linear-gradient(180deg,transparent 0%,rgba(20,20,20,0.000) 48.0%,rgba(20,20,20,0.011) 52.3%,rgba(20,20,20,0.050) 56.7%,rgba(20,20,20,0.118) 61.0%,rgba(20,20,20,0.212) 65.3%,rgba(20,20,20,0.325) 69.7%,rgba(20,20,20,0.451) 74.0%,rgba(20,20,20,0.581) 78.3%,rgba(20,20,20,0.708) 82.7%,rgba(20,20,20,0.823) 87.0%,rgba(20,20,20,0.915) 91.3%,rgba(20,20,20,0.977) 95.7%,rgba(20,20,20,1.000) 100.0%),linear-gradient(90deg,rgba(14,14,14,.78) 0%,rgba(14,14,14,.45) 45%,rgba(14,14,14,.05) 80%),linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,0) 30%)}
+.ic-hero::after{top:0;height:auto;background:linear-gradient(180deg,transparent 0%,rgba(20,20,20,0.000) 48.0%,rgba(20,20,20,0.011) 52.3%,rgba(20,20,20,0.050) 56.7%,rgba(20,20,20,0.118) 61.0%,rgba(20,20,20,0.212) 65.3%,rgba(20,20,20,0.325) 69.7%,rgba(20,20,20,0.451) 74.0%,rgba(20,20,20,0.581) 78.3%,rgba(20,20,20,0.708) 82.7%,rgba(20,20,20,0.823) 87.0%,rgba(20,20,20,0.915) 91.3%,rgba(20,20,20,0.977) 95.7%,rgba(20,20,20,1.000) 100.0%)}
+@media (max-width:860px){
+  .ic-phero::after{background:linear-gradient(180deg,transparent 0%,rgba(20,20,20,0.000) 40.0%,rgba(20,20,20,0.011) 45.0%,rgba(20,20,20,0.050) 50.0%,rgba(20,20,20,0.118) 55.0%,rgba(20,20,20,0.212) 60.0%,rgba(20,20,20,0.325) 65.0%,rgba(20,20,20,0.451) 70.0%,rgba(20,20,20,0.581) 75.0%,rgba(20,20,20,0.708) 80.0%,rgba(20,20,20,0.823) 85.0%,rgba(20,20,20,0.915) 90.0%,rgba(20,20,20,0.977) 95.0%,rgba(20,20,20,1.000) 100.0%),linear-gradient(180deg,rgba(14,14,14,.6) 0%,rgba(14,14,14,.35) 45%,rgba(14,14,14,0) 100%)}
+  .ic-hero::after{background:linear-gradient(180deg,transparent 0%,rgba(20,20,20,0.000) 40.0%,rgba(20,20,20,0.011) 45.0%,rgba(20,20,20,0.050) 50.0%,rgba(20,20,20,0.118) 55.0%,rgba(20,20,20,0.212) 60.0%,rgba(20,20,20,0.325) 65.0%,rgba(20,20,20,0.451) 70.0%,rgba(20,20,20,0.581) 75.0%,rgba(20,20,20,0.708) 80.0%,rgba(20,20,20,0.823) 85.0%,rgba(20,20,20,0.915) 90.0%,rgba(20,20,20,0.977) 95.0%,rgba(20,20,20,1.000) 100.0%)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* occhiello: il filetto si traccia all'entrata */
+  .js .ic-eyebrow.ic-reveal::before{transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ic-ease) .35s}
+  .js .ic-eyebrow.ic-reveal.is-in::before{transform:scaleX(1)}
+  /* filo rosso delle fasce: si traccia */
+  .js .ic-band::after{clip-path:polygon(0 var(--sl),0 var(--sl),0 calc(var(--sl) + 3px),0 calc(var(--sl) + 3px));transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .2s}
+  .js .ic-band.is-in::after{clip-path:polygon(0 var(--sl),32% calc(var(--sl)*.68),32% calc(var(--sl)*.68 + 3px),0 calc(var(--sl) + 3px))}
+  .js .ic-band--rev::after{clip-path:polygon(100% var(--sl),100% var(--sl),100% calc(var(--sl) + 3px),100% calc(var(--sl) + 3px))}
+  .js .ic-band--rev.is-in::after{clip-path:polygon(68% calc(var(--sl)*.68),100% var(--sl),100% calc(var(--sl) + 3px),68% calc(var(--sl)*.68 + 3px))}
+  /* FAQ: la risposta entra morbida */
+  .ic-faq details[open] p{animation:ic-ans .7s var(--ic-ease) both}
+}
+@keyframes ic-ans{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* frasi che si accendono mentre scorri */
+.ic-lit .ic-w{opacity:.2;transition:opacity .5s ease}
+.ic-lit .ic-w.is-on{opacity:1}

@@ -292,3 +292,57 @@
   /* ---------- anno nel footer ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* ================= PREMIUM v10: icone disegnate, testo che si accende, fili rossi ================= */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+
+  /* icone delle card: tratto che si disegna */
+  $$('.ic-fcard__ic svg').forEach(function (svg) {
+    $$('path,circle,rect,line,polyline', svg).forEach(function (p) { p.setAttribute('pathLength', '1'); });
+    svg.classList.add('ic-draw');
+  });
+
+  if (reduce) { $$('.ic-band').forEach(function (b) { b.classList.add('is-in'); }); return; }
+
+  /* fasce grigie: il filo rosso si traccia quando entrano in vista */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    $$('.ic-band').forEach(function (b) { io.observe(b); });
+  } else { $$('.ic-band').forEach(function (b) { b.classList.add('is-in'); }); }
+
+  /* frasi importanti: le parole si accendono mentre scorri */
+  var lit = $$('.ic-lead-big, .ic-quote');
+  lit.forEach(function (el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var s = document.createElement('span'); s.className = 'ic-w'; s.textContent = w; frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    el.classList.add('ic-lit');
+    el._w = $$('.ic-w', el);
+  });
+  function paint() {
+    var vh = window.innerHeight;
+    lit.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var p = (vh * 0.88 - r.top) / (r.height + vh * 0.38);
+      p = Math.max(0, Math.min(1, p));
+      var k = Math.round(p * el._w.length);
+      el._w.forEach(function (w, i) { w.classList.toggle('is-on', i < k); });
+    });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { paint(); tick = false; }); } }, { passive: true });
+  window.addEventListener('resize', paint);
+  paint();
+})();
