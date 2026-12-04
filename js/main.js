@@ -346,3 +346,17 @@
   window.addEventListener('resize', paint);
   paint();
 })();
+
+/* contatti: aperto ora / chiuso ora (ora italiana) */
+(function () {
+  var el = document.querySelector('[data-open]'); if (!el) return;
+  try {
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var get = function (t) { return (parts.filter(function (p) { return p.type === t; })[0] || {}).value; };
+    var d = get('weekday'), m = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+    var day = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(d) > -1;
+    var open = day && ((m >= 540 && m < 720) || (m >= 900 && m < 1140));
+    el.textContent = open ? 'Aperto ora' : 'Chiuso ora';
+    el.classList.toggle('is-open', open); el.hidden = false;
+  } catch (e) {}
+})();
