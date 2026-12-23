@@ -360,3 +360,18 @@
     el.classList.toggle('is-open', open); el.hidden = false;
   } catch (e) {}
 })();
+
+/* pulsante WhatsApp fisso su tutto il sito */
+(function () {
+  /* NUMERO WHATSAPP: prefisso internazionale senza + né spazi (es. 39333...) */
+  var WA_NUMBER = '390302701085';
+  var WA_TEXT = 'Ciao IDEACamino, vorrei avere informazioni su stufe e camini.';
+  if (document.querySelector('.ic-wa')) return;
+  var a = document.createElement('a');
+  a.className = 'ic-wa';
+  a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT);
+  a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('aria-label', 'Scrivici su WhatsApp');
+  a.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 15.99c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75a13 13 0 0 0 6.36 1.62h.01c7.17 0 13-5.82 13-12.99A12.98 12.98 0 0 0 16.04 3zm0 23.68h-.01c-1.94 0-3.85-.52-5.51-1.51l-.4-.23-3.96 1.04 1.06-3.86-.26-.4a10.76 10.76 0 0 1-1.65-5.73c0-5.96 4.85-10.8 10.82-10.8a10.8 10.8 0 0 1 10.8 10.81c0 5.96-4.85 10.8-10.8 10.8zm5.93-8.09c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.16-.22.33-.84 1.06-1.03 1.27-.19.22-.38.25-.7.08-.33-.16-1.38-.51-2.62-1.62-.97-.86-1.62-1.93-1.81-2.25-.19-.33-.02-.5.14-.67.15-.15.33-.38.49-.57.16-.19.22-.33.33-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.36c.16.22 2.3 3.5 5.56 4.91.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.62-.38z"/></svg>';
+  document.body.appendChild(a);
+})();
