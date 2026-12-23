@@ -365,7 +365,7 @@
 (function () {
   /* NUMERO WHATSAPP: prefisso internazionale senza + né spazi (es. 39333...) */
   var WA_NUMBER = '390302701085';
-  var WA_TEXT = 'Ciao IDEACamino, vorrei avere informazioni su stufe e camini.';
+  var WA_TEXT = 'Buongiorno, vorrei avere ulteriori informazioni su alcune stufe e camini che ho visto sul vostro sito.';
   if (document.querySelector('.ic-wa')) return;
   var a = document.createElement('a');
   a.className = 'ic-wa';

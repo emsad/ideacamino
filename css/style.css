@@ -1364,3 +1364,8 @@ a.ic-cinfo__big:hover{color:var(--ic-red)}
 @keyframes ic-wa-ring{0%,86%{transform:scale(1);opacity:0}88%{opacity:.5}100%{transform:scale(1.7);opacity:0}}
 @media (max-width:860px){.ic-wa{right:16px;bottom:16px;width:54px;height:54px}.ic-wa svg{width:29px;height:29px}}
 .ic-header.is-open ~ .ic-wa{opacity:0;pointer-events:none}
+/* occhielli senza trattino (richiesta cliente) */
+.ic-eyebrow::before{content:none!important;display:none!important}
+/* carosello partner: più distacco dall'hero */
+.ic-partners{padding-top:60px}
+@media (max-width:860px){.ic-partners{padding-top:44px}}
